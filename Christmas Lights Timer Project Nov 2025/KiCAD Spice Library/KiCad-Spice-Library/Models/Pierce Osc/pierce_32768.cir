@@ -1,0 +1,68 @@
+
+* Pierce oscillator 32768 Hz
+.title Pierce Oscillator Transient Test
+
+* 4.5 V supply
+VDD vdd 0 DC 4.5
+
+* Generic CMOS inverter
+MP1 out xin vdd vdd PMOD W=20u L=2u
+MN1 out xin 0 0 NMOD W=10u L=2u
+
+.model NMOD NMOS (LEVEL=1 VTO=0.8 KP=40u LAMBDA=0.02)
+.model PMOD PMOS (LEVEL=1 VTO=-0.8 KP=20u LAMBDA=0.02)
+
+* Feedback resistor
+RF xin out 10Meg
+
+* Series resistor
+RS out xout 3.3k
+
+* Quartz crystal motional branch
+RM xin n1 35k
+LM n1 n2 6.94k IC=1n
+CM n2 xout 3.4f
+
+* Crystal shunt capacitance
+C0 xin xout 1.2p
+
+* External load capacitors
+C1 xin 0 22p
+C2 xout 0 22p
+
+* Inverter parasitic capacitances
+CIN xin 0 3p
+COUT out 0 3p
+
+* Transient simulation: 500 ms
+.tran 2u 500m 0 2u uic
+
+.save all
+
+.control
+
+tran 2u 500m 0 2u uic
+
+echo
+echo Crystal current measurements:
+
+* Crystal motional current
+let icrystal = i(LM)
+
+* Initial oscillation amplitude
+meas tran early_max MAX icrystal FROM=1m TO=5m
+meas tran early_min MIN icrystal FROM=1m TO=5m
+
+* Final oscillation amplitude
+meas tran late_max MAX icrystal FROM=490m TO=500m
+meas tran late_min MIN icrystal FROM=490m TO=500m
+
+let late_pp = late_max - late_min
+print late_pp
+
+* Display waveform near the end
+plot icrystal xlimit 490m 500m
+
+.endc
+
+.end

@@ -1,0 +1,85 @@
+
+* Pierce oscillator negative resistance test
+.title Pierce Negative Resistance Test
+
+VDD vdd 0 DC 4.5
+
+* Generic CMOS inverter
+MP1 out xin vdd vdd PMOD W=20u L=2u
+MN1 out xin 0 0 NMOD W=10u L=2u
+
+.model NMOD NMOS (LEVEL=1 VTO=0.8 KP=40u LAMBDA=0.02)
+.model PMOD PMOS (LEVEL=1 VTO=-0.8 KP=20u LAMBDA=0.02)
+
+* Feedback resistor
+RF xin out 10Meg
+
+* Series resistor (initial value)
+RS out xout 3.3k
+
+* Crystal shunt capacitance excluded
+* C0 xin xout 1.2p
+
+* External load capacitors
+C1 xin 0 22p
+C2 xout 0 22p
+
+* Inverter parasitic capacitances
+CIN xin 0 3p
+COUT out 0 3p
+
+* AC test current source
+ITEST xout xin DC 0 AC 1
+
+.save all
+
+.control
+
+echo
+echo DC operating point:
+op
+print v(xin) v(out) v(xout)
+
+echo
+echo ======================================
+echo RS = 3300 ohms
+alter RS 3300
+ac lin 1 32768 32768
+let ztest = v(xin)-v(xout)
+let rtest = real(ztest)
+let xtest = imag(ztest)
+print rtest xtest
+
+echo
+echo ======================================
+echo RS = 1000 ohms
+alter RS 1000
+ac lin 1 32768 32768
+let ztest = v(xin)-v(xout)
+let rtest = real(ztest)
+let xtest = imag(ztest)
+print rtest xtest
+
+echo
+echo ======================================
+echo RS = 100 ohms
+alter RS 100
+ac lin 1 32768 32768
+let ztest = v(xin)-v(xout)
+let rtest = real(ztest)
+let xtest = imag(ztest)
+print rtest xtest
+
+echo
+echo ======================================
+echo RS = 0.1 ohms
+alter RS 0.1
+ac lin 1 32768 32768
+let ztest = v(xin)-v(xout)
+let rtest = real(ztest)
+let xtest = imag(ztest)
+print rtest xtest
+
+.endc
+
+.end

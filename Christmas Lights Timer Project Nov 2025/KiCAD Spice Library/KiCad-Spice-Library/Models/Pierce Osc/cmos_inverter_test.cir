@@ -1,0 +1,15 @@
+
+* CMOS inverter DC transfer characteristic
+
+VDD vdd 0 DC 4.5
+VIN xin 0 DC 2.25
+
+MP1 out xin vdd vdd PMOD W=20u L=2u
+MN1 out xin 0 0 NMOD W=10u L=2u
+
+.model NMOD NMOS (LEVEL=1 VTO=0.8 KP=40u LAMBDA=0.02)
+.model PMOD PMOS (LEVEL=1 VTO=-0.8 KP=20u LAMBDA=0.02)
+
+.dc VIN 0 4.5 0.001
+
+.end

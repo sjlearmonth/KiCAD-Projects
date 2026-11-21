@@ -1,0 +1,81 @@
+
+* Pierce oscillator CMOS inverter gain test
+.title CMOS Inverter AC Gain at 32768 Hz
+
+* ==========================================
+* POWER SUPPLY
+* ==========================================
+
+VDD vdd 0 DC 4.5
+
+* ==========================================
+* INPUT SIGNAL
+* ==========================================
+
+* DC bias of 2.25 V
+* Small-signal AC amplitude of 1 V
+VIN xin 0 DC 2.25 AC 1
+
+* ==========================================
+* CMOS INVERTER
+* ==========================================
+
+MP1 out xin vdd vdd PMOD W=20u L=2u
+MN1 out xin 0 0 NMOD W=10u L=2u
+
+.model NMOD NMOS (LEVEL=1 VTO=0.8 KP=40u LAMBDA=0.02)
+.model PMOD PMOS (LEVEL=1 VTO=-0.8 KP=20u LAMBDA=0.02)
+
+* ==========================================
+* OUTPUT LOAD
+* ==========================================
+
+* Series resistor
+RS out xout 3.3k
+
+* External load capacitor
+C2 xout 0 22p
+
+* Inverter output parasitic capacitance
+COUT out 0 3p
+
+* Inverter input parasitic capacitance
+CIN xin 0 3p
+
+* ==========================================
+* SIMULATION
+* ==========================================
+
+.save all
+
+.control
+
+* DC operating point
+op
+
+echo
+echo DC operating point:
+print v(xin) v(out) v(xout)
+
+* AC analysis at 32768 Hz
+ac lin 1 32768 32768
+
+* Complex voltage gain
+let gain = v(out)/v(xin)
+
+* Gain magnitude
+let gain_mag = mag(gain)
+
+* Gain in decibels
+let gain_db = db(gain)
+
+* Phase in degrees
+let gain_phase = 180/PI*cph(gain)
+
+echo
+echo Inverter gain at 32768 Hz:
+print gain_mag gain_db gain_phase
+
+.endc
+
+.end
