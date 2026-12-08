@@ -418,6 +418,14 @@
     "meta": {
       "version": 1
     },
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": "Xmas Lights Timer Project.wbk"
+    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
@@ -430,7 +438,7 @@
         "uuid": "b5aa9ef4-bdab-4078-a7da-39735e4c4a7e"
       }
     ],
-    "used_designators": "#FLG1-2,#PWR1-4,BT1,C1-3,D1,Power1,R1-3,U1,Y1",
+    "used_designators": "#FLG1-2,#PWR1-4,BT1,C1-3,D1,Power1,R1-3,U1,V1,Y1",
     "variants": []
   },
   "sheets": [

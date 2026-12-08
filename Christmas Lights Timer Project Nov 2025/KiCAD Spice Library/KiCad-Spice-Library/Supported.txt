@@ -19881,6 +19881,7 @@ di_mmbz5225bw
 di_mmbz5226b
 di_mmbz5226bs
 di_mmbz5226bt
+di_mmbz5226bts
 di_mmbz5226bw
 di_mmbz5227b
 di_mmbz5227bs
