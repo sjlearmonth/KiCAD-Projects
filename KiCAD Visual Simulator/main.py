@@ -7,7 +7,8 @@ from time import perf_counter
 import numpy as np
 
 
-CSV_FILE = Path(__file__).parent / "led_simulation.csv"
+# CSV_FILE = Path(__file__).parent / "led_simulation.csv"
+CSV_FILE = Path(__file__).parent / "led_simulation_0_5HZ.csv"
 
 UPDATE_INTERVAL_MS = 20
 

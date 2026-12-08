@@ -1534,7 +1534,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "y1=0 y2=5 td=2n tr=2n tf=2n tw=500m per=1"
+		(property "Sim.Params" "y1=0 y2=5 td=2n tr=2n tf=2n tw=1 per=2"
 			(at 53.34 109.982 0)
 			(show_name no)
 			(do_not_autoplace no)
