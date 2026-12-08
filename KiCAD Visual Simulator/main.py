@@ -1,11 +1,8 @@
-
 import tkinter as tk
 from tkinter import ttk
 from pathlib import Path
 from time import perf_counter
-
 import numpy as np
-
 
 # CSV_FILE = Path(__file__).parent / "led_simulation.csv"
 CSV_FILE = Path(__file__).parent / "led_simulation_0_5HZ.csv"
@@ -13,7 +10,6 @@ CSV_FILE = Path(__file__).parent / "led_simulation_0_5HZ.csv"
 UPDATE_INTERVAL_MS = 20
 
 LED_FULL_BRIGHTNESS_CURRENT = 0.0084
-
 
 class LEDAnimator:
 
